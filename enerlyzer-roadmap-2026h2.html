@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ENERLYZER 2026 下半年 Roadmap</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap');
+
+:root {
+  --blue:    #004FAB;
+  --blue-md: #1A6DD4;
+  --blue-lt: #E8F1FB;
+  --teal:    #09988D;
+  --teal-md: #0BB5A8;
+  --teal-lt: #E2F5F3;
+  --violet:  #6D45D9;
+  --violet-lt: #EEE8FF;
+  --amber:   #D97706;
+  --red:     #DC2626;
+  --bg:      #EEF3FA;
+  --surface: #FFFFFF;
+  --s2:      #F6F9FD;
+  --s3:      #EFF4FB;
+  --t0:      #09142A;
+  --t1:      #3D5478;
+  --t2:      #7A93B4;
+  --bdr:     #D8E4F2;
+  --bdr-hi:  #A8C4E8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family:'IBM Plex Sans','Noto Sans TC',sans-serif;
+  background:#C8D8EE;
+  display:flex;align-items:center;justify-content:center;
+  min-height:100vh;overflow:hidden;
+}
+
+/* ── Deck ── */
+.deck{width:1200px;height:675px;position:relative;}
+
+/* ── Slides ── */
+.slide{
+  position:absolute;inset:0;border-radius:16px;overflow:hidden;
+  opacity:0;pointer-events:none;
+  transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .45s cubic-bezier(.4,0,.2,1);
+  transform:translateX(52px) scale(0.987);
+  box-shadow:0 24px 80px rgba(9,20,42,.18),0 4px 16px rgba(9,20,42,.08);
+}
+.slide.active{opacity:1;pointer-events:all;transform:translateX(0) scale(1);}
+.slide.exit{opacity:0;transform:translateX(-52px) scale(0.987);}
+
+/* ── Nav ── */
+.nav{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
+  display:flex;align-items:center;gap:14px;
+  background:rgba(255,255,255,.9);backdrop-filter:blur(20px);
+  border:1px solid var(--bdr);border-radius:50px;
+  padding:8px 20px;z-index:100;
+  box-shadow:0 4px 20px rgba(9,20,42,.1);
+}
+.nav-btn{
+  width:32px;height:32px;border:1px solid var(--bdr);background:transparent;
+  color:var(--blue);border-radius:50%;cursor:pointer;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;font-family:inherit;
+}
+.nav-btn:hover{background:var(--blue-lt);border-color:var(--bdr-hi);}
+
+.dots{display:flex;gap:6px;align-items:center;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--bdr);cursor:pointer;transition:all .3s;}
+.dot.active{background:var(--blue);width:22px;border-radius:4px;}
+
+.slide-counter{
+  color:var(--t2);font-size:12px;font-family:'IBM Plex Mono',monospace;
+  min-width:38px;text-align:center;letter-spacing:.04em;
+}
+
+/* ── Shared header ── */
+.slide-inner{height:100%;display:flex;flex-direction:column;background:var(--surface);}
+
+.shdr{
+  padding:24px 56px 16px;background:var(--surface);
+  border-bottom:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;position:relative;
+}
+.shdr::after{
+  content:'';position:absolute;
+  bottom:-1px;left:56px;width:130px;height:2px;border-radius:2px;
+}
+.shdr-tag{
+  font-size:11px;font-weight:600;letter-spacing:.13em;
+  text-transform:uppercase;font-family:'IBM Plex Mono',monospace;margin-bottom:5px;
+}
+.shdr-title{
+  font-size:26px;font-weight:700;color:var(--t0);
+  font-family:'Syne','Noto Sans TC',sans-serif;letter-spacing:-.02em;
+}
+.logo-sm{height:28px;opacity:.65;}
+
+.launch-badge{
+  display:flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:600;padding:6px 14px;border-radius:5px;
+  font-family:'IBM Plex Mono',monospace;letter-spacing:.05em;white-space:nowrap;
+}
+.badge-blue{background:var(--blue-lt);border:1px solid rgba(0,79,171,.2);color:var(--blue);}
+.badge-teal{background:var(--teal-lt);border:1px solid rgba(9,152,141,.25);color:var(--teal);}
+.badge-violet{background:var(--violet-lt);border:1px solid rgba(109,69,217,.25);color:var(--violet);}
+
+.dotgrid{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(0,79,171,.09) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+
+/* ════════════════════════════
+   SLIDE 1 — COVER (LIGHT)
+════════════════════════════ */
+#s1{
+  background:linear-gradient(148deg, #E8F2FF 0%, #F2F8FF 45%, #E4F5F2 100%);
+}
+#s1 .dotgrid{
+  background-image:radial-gradient(circle,rgba(0,79,171,.08) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+#s1 .g1{
+  position:absolute;width:600px;height:600px;
+  background:radial-gradient(circle,rgba(0,79,171,.1) 0%,transparent 65%);
+  top:-200px;left:-120px;pointer-events:none;
+}
+#s1 .g2{
+  position:absolute;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(9,152,141,.12) 0%,transparent 65%);
+  bottom:-100px;right:-50px;pointer-events:none;
+}
+#s1 .watermark{
+  position:absolute;right:-20px;top:50%;transform:translateY(-50%);
+  font-family:'Syne',sans-serif;font-size:260px;font-weight:800;
+  color:rgba(0,79,171,.05);letter-spacing:-.08em;line-height:1;
+  pointer-events:none;user-select:none;white-space:nowrap;
+}
+#s1 .cover-inner{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;justify-content:center;padding:64px 72px;
+}
+#s1 .cover-logo{height:36px;object-fit:contain;object-position:left;margin-bottom:40px;}
+
+#s1 .status-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(9,152,141,.1);border:1px solid rgba(9,152,141,.35);
+  color:var(--teal);font-size:11px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  font-family:'IBM Plex Mono',monospace;
+  padding:6px 14px;border-radius:5px;margin-bottom:20px;width:fit-content;
+}
+#s1 .status-pill::before{
+  content:'';width:6px;height:6px;background:var(--teal);
+  border-radius:50%;animation:blink 2s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+#s1 h1{
+  font-family:'Syne','Noto Sans TC',sans-serif;
+  font-size:68px;font-weight:800;color:var(--t0);
+  line-height:1.06;margin-bottom:14px;letter-spacing:-.03em;
+}
+#s1 h1 .c{color:var(--blue);}
+#s1 .cover-sub{font-size:17px;color:var(--t1);margin-bottom:48px;letter-spacing:.01em;}
+#s1 .chips{display:flex;gap:10px;}
+#s1 .chip{
+  display:flex;align-items:center;gap:9px;padding:10px 18px;
+  background:rgba(255,255,255,.75);border:1px solid var(--bdr);
+  border-radius:7px;color:var(--t0);font-size:13px;font-weight:500;
+  backdrop-filter:blur(6px);
+}
+#s1 .chip-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0;}
+
+/* ════════════════════════════
+   SLIDE 2 — TIMELINE
+════════════════════════════ */
+#s2{background:var(--surface);}
+
+.tl-body{
+  flex:1;padding:20px 56px 24px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+
+/* 3 quarter columns */
+.tl-qrow{
+  display:grid;grid-template-columns:178px 1fr 1fr 1fr;
+  margin-bottom:10px;
+}
+.tl-qcell{
+  padding:9px 18px;background:var(--s2);
+  border:1px solid var(--bdr);border-right:none;
+}
+.tl-qcell:last-child{border-right:1px solid var(--bdr);border-radius:0 8px 8px 0;}
+.tl-qcell:first-child{border-radius:8px 0 0 8px;}
+.tl-qname{
+  font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;
+  color:var(--blue);letter-spacing:.09em;text-transform:uppercase;
+}
+.tl-qmonths{font-size:12px;color:var(--t1);margin-top:3px;}
+
+.tl-item{
+  display:grid;grid-template-columns:178px 1fr;
+  align-items:center;margin-bottom:13px;min-height:52px;
+}
+.tl-name{
+  font-size:14px;font-weight:500;color:var(--t0);
+  display:flex;align-items:center;gap:9px;padding-right:12px;
+}
+.tl-name-dot{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+
+.tl-track{
+  position:relative;height:52px;display:flex;align-items:center;
+  border-left:1px solid var(--bdr);border-right:1px solid var(--bdr);
+  background:var(--s2);
+}
+.tl-track::before{
+  content:'';position:absolute;left:0;right:0;
+  top:50%;height:1px;background:var(--bdr);transform:translateY(-50%);
+}
+/* dividers at 33% and 67% */
+.tl-track::after{
+  content:'';position:absolute;left:33.33%;
+  top:0;bottom:0;width:1px;background:var(--bdr);
+}
+.tl-track .div2{
+  position:absolute;left:66.67%;top:0;bottom:0;
+  width:1px;background:var(--bdr);pointer-events:none;
+}
+
+.tl-pill{
+  position:absolute;height:38px;border-radius:6px;
+  display:flex;align-items:center;padding:0 14px;
+  font-size:12.5px;font-weight:600;color:#fff;
+  white-space:nowrap;z-index:1;font-family:'IBM Plex Mono',monospace;
+}
+.pill-v{background:linear-gradient(90deg,#6D45D9,#8B68F0);box-shadow:0 2px 16px rgba(109,69,217,.28);}
+.pill-c{background:linear-gradient(90deg,var(--blue),var(--blue-md));box-shadow:0 2px 16px rgba(0,79,171,.28);}
+.pill-e{background:linear-gradient(90deg,var(--teal),var(--teal-md));box-shadow:0 2px 16px rgba(9,152,141,.28);}
+
+.tl-footer{
+  display:flex;gap:24px;margin-top:16px;
+  padding-top:14px;border-top:1px solid var(--bdr);
+}
+.tl-leg-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t1);}
+.tl-leg-dot{width:10px;height:10px;border-radius:2px;}
+
+/* ════════════════════════════
+   SLIDE 3 — EnB
+════════════════════════════ */
+#s3{background:var(--surface);}
+#s3 .shdr::after{background:var(--violet);}
+
+.enb-body{flex:1;padding:20px 56px 24px;display:flex;gap:28px;}
+.enb-left{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;}
+.enb-desc{font-size:15.5px;line-height:1.9;color:var(--t1);}
+.enb-desc strong{color:var(--violet);font-weight:600;}
+
+.enb-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--violet-lt);border:1px solid rgba(109,69,217,.25);
+  color:var(--violet);font-size:13px;font-weight:600;
+  padding:8px 14px;border-radius:6px;width:fit-content;
+}
+.enb-recap{
+  background:var(--s2);border:1px solid var(--bdr);
+  border-left:3px solid var(--violet);border-radius:8px;padding:14px 18px;
+}
+.enb-recap-label{
+  font-size:10px;font-weight:700;color:var(--violet);
+  text-transform:uppercase;letter-spacing:.12em;
+  font-family:'IBM Plex Mono',monospace;margin-bottom:8px;
+}
+.enb-recap-text{font-size:14px;color:var(--t1);line-height:1.8;}
+
+.enb-right{width:285px;display:grid;grid-template-columns:1fr 1fr;gap:11px;align-content:center;}
+.enb-card{
+  background:var(--surface);border:1px solid var(--bdr);
+  border-radius:10px;padding:17px;
+  display:flex;flex-direction:column;gap:10px;transition:all .22s;
+}
+.enb-card:hover{border-color:rgba(109,69,217,.35);box-shadow:0 4px 18px rgba(109,69,217,.1);transform:translateY(-1px);}
+.enb-card-ico{font-size:24px;line-height:1;}
+.enb-card-lbl{font-size:13px;font-weight:500;color:var(--t0);line-height:1.45;}
+
+/* ════════════════════════════
+   SLIDE 4 — 電費單
+════════════════════════════ */
+#s4{background:var(--surface);}
+#s4 .shdr::after{background:var(--blue);}
+
+.bill-body{flex:1;padding:16px 56px 24px;display:flex;gap:22px;}
+
+.bill-mock{
+  width:258px;flex-shrink:0;
+  background:var(--surface);border:1px solid var(--bdr);
+  border-radius:12px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 4px 24px rgba(0,79,171,.1);
+}
+.bill-hdr{background:linear-gradient(135deg,#003D8F,#005AC8);padding:14px 18px;}
+.bill-tag{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);font-family:'IBM Plex Mono',monospace;margin-bottom:4px;}
+.bill-co{font-size:15px;font-weight:700;color:#fff;font-family:'Syne',sans-serif;}
+.bill-period{font-size:10.5px;color:rgba(255,255,255,.6);margin-top:3px;font-family:'IBM Plex Mono',monospace;}
+
+.bill-rows{flex:1;padding:3px 16px;}
+.brow{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;border-bottom:1px solid var(--bdr);
+}
+.brow:last-child{border-bottom:none;}
+.brow .bl{font-size:12.5px;color:var(--t1);}
+.brow .bv{font-size:13px;font-weight:600;color:var(--t0);font-family:'IBM Plex Mono',monospace;}
+.brow.warn{background:rgba(220,38,38,.04);margin:0 -16px;padding:8px 16px;border-left:2px solid var(--red);}
+.brow.warn .bl{color:var(--red);font-weight:500;}
+.brow.warn .bv{color:var(--red);}
+.brow.hi .bv{color:var(--blue);}
+
+.bill-total{padding:11px 16px;background:var(--blue-lt);border-top:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:center;}
+.bill-total-lbl{font-size:13px;font-weight:700;color:var(--t0);}
+.bill-total-val{font-size:18px;font-weight:800;color:var(--blue);font-family:'IBM Plex Mono',monospace;}
+
+.bill-ai-strip{padding:9px 16px;background:var(--teal-lt);border-top:1px solid rgba(9,152,141,.2);display:flex;align-items:center;gap:8px;}
+.ai-pulse-dot{width:7px;height:7px;background:var(--teal);border-radius:50%;flex-shrink:0;animation:pdot 2s ease-in-out infinite;}
+@keyframes pdot{0%,100%{opacity:1;}50%{opacity:.25;}}
+.bill-ai-txt{font-size:11.5px;font-weight:600;color:var(--teal);}
+
+.insights-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center;}
+.ic{
+  background:var(--surface);border:1px solid var(--bdr);
+  border-radius:10px;padding:15px 16px;
+  display:flex;flex-direction:column;gap:7px;
+  position:relative;overflow:hidden;transition:all .22s;
+}
+.ic::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:10px 10px 0 0;}
+.ic.cc::before{background:linear-gradient(90deg,var(--blue),transparent);}
+.ic.ce::before{background:linear-gradient(90deg,var(--teal),transparent);}
+.ic.ca::before{background:linear-gradient(90deg,#D97706,transparent);}
+.ic.cr::before{background:linear-gradient(90deg,#DC2626,transparent);}
+.ic-ico{font-size:21px;}
+.ic-title{font-size:14px;font-weight:700;color:var(--t0);}
+.ic-desc{font-size:12.5px;color:var(--t1);line-height:1.6;}
+
+/* ════════════════════════════
+   SLIDE 5 — AI 能管員
+════════════════════════════ */
+#s5{background:var(--surface);}
+#s5 .shdr::after{background:var(--teal);}
+
+.ai-body{flex:1;padding:16px 56px 24px;display:flex;gap:26px;}
+
+.chat-mock{
+  width:275px;flex-shrink:0;
+  background:var(--surface);border:1px solid var(--bdr);
+  border-radius:12px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 4px 24px rgba(9,152,141,.1);
+}
+.chat-title-bar{background:var(--s2);padding:10px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bdr);}
+.chat-dots{display:flex;gap:5px;}
+.cd{width:9px;height:9px;border-radius:50%;}
+.cd.r{background:#FF5F57;}.cd.y{background:#FEBC2E;}.cd.g{background:#28C840;}
+.chat-bar-title{flex:1;text-align:center;font-size:11px;color:var(--t2);font-family:'IBM Plex Mono',monospace;letter-spacing:.04em;}
+
+.chat-msgs{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;}
+
+.cmsg{display:flex;gap:7px;align-items:flex-start;}
+.cmsg.usr{flex-direction:row-reverse;}
+.cmsg-icon{width:22px;height:22px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;margin-top:2px;}
+.cmsg.ai .cmsg-icon{background:var(--teal-lt);}
+.cmsg.usr .cmsg-icon{background:var(--blue-lt);}
+
+.cbubble{max-width:192px;font-size:12px;line-height:1.55;padding:9px 12px;border-radius:8px;}
+.cmsg.ai .cbubble{background:var(--s2);color:var(--t1);border:1px solid var(--bdr);border-radius:3px 8px 8px 8px;}
+.cmsg.usr .cbubble{background:var(--teal);color:#fff;border-radius:8px 3px 8px 8px;}
+
+.mini-graph{margin-top:5px;background:var(--s2);border:1px solid var(--bdr);border-radius:7px;padding:8px 9px;}
+.mini-bars{display:flex;align-items:flex-end;gap:4px;height:28px;margin-bottom:4px;}
+.mb{flex:1;background:rgba(9,152,141,.3);border-radius:2px 2px 0 0;}
+.mb.hi{background:#D97706;}
+.mini-lbl{font-size:9.5px;color:var(--t2);text-align:center;font-family:'IBM Plex Mono',monospace;}
+
+.chat-input-row{padding:9px 12px;border-top:1px solid var(--bdr);display:flex;gap:7px;align-items:center;}
+.chat-inp-fake{flex:1;height:28px;background:var(--s3);border:1px solid var(--bdr);border-radius:5px;padding:0 10px;font-size:11px;color:var(--t2);display:flex;align-items:center;font-family:'IBM Plex Mono',monospace;}
+.chat-send{width:28px;height:28px;background:var(--teal);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex-shrink:0;}
+
+.ai-feats{flex:1;display:flex;flex-direction:column;justify-content:center;gap:11px;}
+.af{
+  display:flex;gap:13px;align-items:flex-start;
+  background:var(--surface);border:1px solid var(--bdr);
+  border-radius:10px;padding:14px 16px;
+  position:relative;overflow:hidden;transition:all .22s;
+}
+.af::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--teal);border-radius:10px 0 0 10px;}
+.af:hover{box-shadow:0 3px 16px rgba(9,152,141,.1);transform:translateX(2px);}
+.af-ico{width:38px;height:38px;background:var(--teal-lt);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.af-title{font-size:14px;font-weight:700;color:var(--t0);margin-bottom:3px;}
+.af-desc{font-size:12.5px;color:var(--t1);line-height:1.55;}
+
+/* ════════════════════════════
+   SLIDE 6 — CLOSING (LIGHT)
+════════════════════════════ */
+#s6{
+  background:linear-gradient(148deg, #EBF2FF 0%, #F4F9FF 50%, #E6F5F2 100%);
+}
+#s6 .dotgrid{
+  background-image:radial-gradient(circle,rgba(0,79,171,.07) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+#s6 .g1{
+  position:absolute;width:640px;height:480px;
+  background:radial-gradient(ellipse,rgba(0,79,171,.12) 0%,transparent 65%);
+  bottom:-160px;left:-100px;pointer-events:none;
+}
+#s6 .g2{
+  position:absolute;width:440px;height:440px;
+  background:radial-gradient(circle,rgba(9,152,141,.1) 0%,transparent 65%);
+  top:-80px;right:-60px;pointer-events:none;
+}
+#s6 .close-inner{
+  position:relative;z-index:2;height:100%;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:60px;text-align:center;
+}
+#s6 .close-logo{height:38px;margin-bottom:28px;opacity:.85;}
+#s6 h2{
+  font-family:'Syne','Noto Sans TC',sans-serif;
+  font-size:50px;font-weight:800;color:var(--t0);
+  letter-spacing:-.03em;margin-bottom:14px;line-height:1.12;
+}
+#s6 h2 .c{color:var(--blue);}
+#s6 .close-sub{font-size:16px;color:var(--t1);margin-bottom:48px;line-height:1.85;}
+#s6 .close-chips{display:flex;gap:14px;}
+#s6 .cc{
+  background:rgba(255,255,255,.8);border:1px solid var(--bdr);
+  border-radius:12px;padding:18px 24px;
+  display:flex;align-items:center;gap:14px;transition:all .25s;
+  backdrop-filter:blur(6px);
+  box-shadow:0 2px 12px rgba(0,79,171,.08);
+}
+#s6 .cc:hover{border-color:var(--bdr-hi);box-shadow:0 4px 20px rgba(0,79,171,.12);}
+#s6 .cc-ico{font-size:24px;}
+#s6 .cc-lbl{
+  font-size:10px;color:var(--t2);text-transform:uppercase;letter-spacing:.09em;
+  font-family:'IBM Plex Mono',monospace;display:block;margin-bottom:4px;
+}
+#s6 .cc-val{font-size:15px;font-weight:700;color:var(--t0);}
+
+/* ── KB hint ── */
+.kb-hint{
+  position:fixed;top:16px;right:18px;display:flex;align-items:center;gap:5px;
+  color:rgba(9,20,42,.3);font-size:10.5px;font-family:'IBM Plex Mono',monospace;z-index:100;
+}
+.kb-hint kbd{background:rgba(255,255,255,.7);border:1px solid rgba(9,20,42,.12);border-radius:3px;padding:2px 6px;font-family:inherit;}
+</style>
+</head>
+<body>
+
+<div class="kb-hint"><kbd>←</kbd><kbd>→</kbd> 或點擊切換</div>
+
+<div class="deck">
+
+<!-- ══ SLIDE 1: Cover ══ -->
+<div class="slide active" id="s1">
+  <div class="dotgrid"></div>
+  <div class="g1"></div><div class="g2"></div>
+  <div class="watermark">2026</div>
+  <div class="cover-inner">
+    <img src="Logo.png" alt="ENERLYZER" class="cover-logo">
+    <div class="status-pill">2026 下半年功能 Roadmap</div>
+    <h1>三大重磅功能<br><span class="c">概要說明</span></h1>
+    <p class="cover-sub">能源基線 × 電費單智慧分析 × AI 能管員</p>
+    <div class="chips">
+      <div class="chip"><span class="chip-dot" style="background:var(--violet)"></span>能源基線模組</div>
+      <div class="chip"><span class="chip-dot" style="background:var(--blue)"></span>電費單智慧分析</div>
+      <div class="chip"><span class="chip-dot" style="background:var(--teal)"></span>AI 能管員</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 2: Timeline ══ -->
+<div class="slide" id="s2">
+  <div class="dotgrid"></div>
+  <div class="slide-inner">
+    <div class="shdr">
+      <div>
+        <div class="shdr-tag" style="color:var(--blue)">Roadmap Overview</div>
+        <div class="shdr-title">三大功能・2026 Q2–Q4 上線時程</div>
+      </div>
+      <img src="Logo.png" alt="ENERLYZER" class="logo-sm">
+    </div>
+    <div class="tl-body">
+      <!-- Quarter labels: 3 columns = Q2(Apr–Jun) Q3(Jul–Sep) Q4(Oct–Dec) -->
+      <div class="tl-qrow">
+        <div></div>
+        <div class="tl-qcell">
+          <div class="tl-qname">Q2 · 2026</div>
+          <div class="tl-qmonths">4月 — 6月</div>
+        </div>
+        <div class="tl-qcell">
+          <div class="tl-qname">Q3 · 2026</div>
+          <div class="tl-qmonths">7月 — 9月</div>
+        </div>
+        <div class="tl-qcell">
+          <div class="tl-qname">Q4 · 2026</div>
+          <div class="tl-qmonths">10月 — 12月</div>
+        </div>
+      </div>
+
+      <!-- 能源基線: 從4月開始開發，橫跨Q2+Q3 (0%→66.7%) -->
+      <div class="tl-item">
+        <div class="tl-name">
+          <span class="tl-name-dot" style="background:var(--violet)"></span>⚖️ 能源基線模組
+        </div>
+        <div class="tl-track">
+          <div class="div2"></div>
+          <div class="tl-pill pill-v" style="left:1%;width:65%">🚀 設計 → 開發中</div>
+        </div>
+      </div>
+
+      <!-- 電費單: Q3中段上線，約8月 (left≈44%，即33%+月份偏移) -->
+      <div class="tl-item">
+        <div class="tl-name">
+          <span class="tl-name-dot" style="background:var(--blue)"></span>🧾 電費單智慧分析
+        </div>
+        <div class="tl-track">
+          <div class="div2"></div>
+          <div class="tl-pill pill-c" style="left:43%;width:28%">🎯 8月 上線</div>
+        </div>
+      </div>
+
+      <!-- AI能管員: Q4 (left≈66.7%) -->
+      <div class="tl-item">
+        <div class="tl-name">
+          <span class="tl-name-dot" style="background:var(--teal)"></span>🤖 AI 能管員
+        </div>
+        <div class="tl-track">
+          <div class="div2"></div>
+          <div class="tl-pill pill-e" style="left:68%;width:30%">✨ 年底 上線</div>
+        </div>
+      </div>
+
+      <div class="tl-footer">
+        <div class="tl-leg-item"><div class="tl-leg-dot" style="background:var(--violet)"></div>能源基線模組</div>
+        <div class="tl-leg-item"><div class="tl-leg-dot" style="background:var(--blue)"></div>電費單智慧分析</div>
+        <div class="tl-leg-item"><div class="tl-leg-dot" style="background:var(--teal)"></div>AI 能管員</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 3: EnB ══ -->
+<div class="slide" id="s3">
+  <div class="dotgrid"></div>
+  <div class="slide-inner">
+    <div class="shdr">
+      <div>
+        <div class="shdr-tag" style="color:var(--violet)">Feature 01 · 進行中</div>
+        <div class="shdr-title">能源基線模組（EnB）</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="launch-badge badge-violet">⚙ 設計開發中</div>
+        <img src="Logo.png" alt="ENERLYZER" class="logo-sm">
+      </div>
+    </div>
+    <div class="enb-body">
+      <div class="enb-left">
+        <p class="enb-desc">
+          依據 <strong>ISO 50001</strong> 規範，建立企業能源使用的歷史基準線，<br>
+          讓用戶追蹤實際用電相對於基線的偏差，<br>
+          提供稽核可接受的能源績效數據佐證。
+        </p>
+        <div class="enb-badge">📋 &nbsp;已提供第一版 Sales Kit，再請各位參考</div>
+        <div class="enb-recap">
+          <div class="enb-recap-label">重點回顧</div>
+          <div class="enb-recap-text">
+            • EnPI 能源績效指標計算<br>
+            • 基線建立 + 偏差追蹤視覺化<br>
+            • 符合稽核要求的報表輸出
+          </div>
+        </div>
+      </div>
+      <div class="enb-right">
+        <div class="enb-card">
+          <div class="enb-card-ico">📊</div>
+          <div class="enb-card-lbl">歷史基線建模</div>
+        </div>
+        <div class="enb-card">
+          <div class="enb-card-ico">📉</div>
+          <div class="enb-card-lbl">系統計算方程式</div>
+        </div>
+        <div class="enb-card">
+          <div class="enb-card-ico">🏆</div>
+          <div class="enb-card-lbl">多基線管理</div>
+        </div>
+        <div class="enb-card">
+          <div class="enb-card-ico">🔗</div>
+          <div class="enb-card-lbl">與 AiEMS、EnPI 模組整合</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 4: 電費單 ══ -->
+<div class="slide" id="s4">
+  <div class="dotgrid"></div>
+  <div class="slide-inner">
+    <div class="shdr">
+      <div>
+        <div class="shdr-tag" style="color:var(--blue)">Feature 02 · 預計 2026 Q3</div>
+        <div class="shdr-title">電費單智慧分析</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="launch-badge badge-blue">🎯 8月 目標上線</div>
+        <img src="Logo.png" alt="ENERLYZER" class="logo-sm">
+      </div>
+    </div>
+    <div class="bill-body">
+      <div class="bill-mock">
+        <div class="bill-hdr">
+          <div class="bill-tag">📄 台灣電力股份有限公司</div>
+          <div class="bill-co">電費通知單</div>
+          <div class="bill-period">2026 年 3 月　02/03 – 03/04</div>
+        </div>
+        <div class="bill-rows">
+          <div class="brow"><span class="bl">契約容量</span><span class="bv">500 kW</span></div>
+          <div class="brow warn"><span class="bl">⚠ 最高需量</span><span class="bv">538 kW</span></div>
+          <div class="brow"><span class="bl">尖峰用電量</span><span class="bv">28,400 kWh</span></div>
+          <div class="brow"><span class="bl">離峰用電量</span><span class="bv">12,100 kWh</span></div>
+          <div class="brow hi"><span class="bl">基本電費</span><span class="bv">NT$ 82,500</span></div>
+          <div class="brow hi"><span class="bl">流動電費</span><span class="bv">NT$ 302,700</span></div>
+        </div>
+        <div class="bill-total">
+          <span class="bill-total-lbl">應繳電費</span>
+          <span class="bill-total-val">NT$ 385,200</span>
+        </div>
+        <div class="bill-ai-strip">
+          <div class="ai-pulse-dot"></div>
+          <span class="bill-ai-txt">AI 已解析・結合系統用電數據</span>
+        </div>
+      </div>
+      <div class="insights-grid">
+        <div class="ic cc">
+          <div class="ic-ico">⚡</div>
+          <div class="ic-title">契約容量最佳化</div>
+          <div class="ic-desc">分析尖峰需量使用率，建議調高或調降契約容量，避免超約罰款或容量浪費</div>
+        </div>
+        <div class="ic ce">
+          <div class="ic-ico">🌗</div>
+          <div class="ic-title">離尖峰用電分析</div>
+          <div class="ic-desc">解析離峰 / 半尖峰 / 尖峰用電佔比，找出可轉移的高費率用電行為</div>
+        </div>
+        <div class="ic ca">
+          <div class="ic-ico">🕐</div>
+          <div class="ic-title">時間電價建議</div>
+          <div class="ic-desc">依用電輪廓推薦最適電價方案，試算年度節費潛力</div>
+        </div>
+        <div class="ic cr">
+          <div class="ic-ico">🏭</div>
+          <div class="ic-title">大量用電設備辨識</div>
+          <div class="ic-desc">對照監測數據找出高耗電設備，提供設備層級節能建議</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 5: AI 能管員 ══ -->
+<div class="slide" id="s5">
+  <div class="dotgrid"></div>
+  <div class="slide-inner">
+    <div class="shdr">
+      <div>
+        <div class="shdr-tag" style="color:var(--teal)">Feature 03 · 2026 年底</div>
+        <div class="shdr-title">AI 能管員</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="launch-badge badge-teal">✨ 年底 目標上線</div>
+        <img src="Logo.png" alt="ENERLYZER" class="logo-sm">
+      </div>
+    </div>
+    <div class="ai-body">
+      <div class="chat-mock">
+        <div class="chat-title-bar">
+          <div class="chat-dots"><div class="cd r"></div><div class="cd y"></div><div class="cd g"></div></div>
+          <div class="chat-bar-title">ai-energy-agent · live</div>
+        </div>
+        <div class="chat-msgs">
+          <div class="cmsg ai">
+            <div class="cmsg-icon">🤖</div>
+            <div>
+              <div class="cbubble">早安！本週三 23:00–02:00 出現異常尖峰，建議確認壓縮機排程 ⚠️</div>
+              <div class="mini-graph">
+                <div class="mini-bars">
+                  <div class="mb" style="height:45%"></div>
+                  <div class="mb" style="height:55%"></div>
+                  <div class="mb" style="height:60%"></div>
+                  <div class="mb hi" style="height:95%"></div>
+                  <div class="mb" style="height:50%"></div>
+                  <div class="mb" style="height:48%"></div>
+                  <div class="mb" style="height:52%"></div>
+                </div>
+                <div class="mini-lbl">本週每日用電趨勢</div>
+              </div>
+            </div>
+          </div>
+          <div class="cmsg usr">
+            <div class="cmsg-icon">👤</div>
+            <div class="cbubble">幫我看上個月離尖峰的用電比例</div>
+          </div>
+          <div class="cmsg ai">
+            <div class="cmsg-icon">🤖</div>
+            <div class="cbubble">已產出上月離尖峰分析報表，尖峰用電佔 67%，有節費空間 💡</div>
+          </div>
+        </div>
+        <div class="chat-input-row">
+          <div class="chat-inp-fake">輸入您的問題...</div>
+          <div class="chat-send">➤</div>
+        </div>
+      </div>
+
+      <div class="ai-feats">
+        <div class="af">
+          <div class="af-ico">💬</div>
+          <div>
+            <div class="af-title">對話式報表產生</div>
+            <div class="af-desc">用自然語言提問，AI 自動拉出對應的圖表或報表，無需手動篩選</div>
+          </div>
+        </div>
+        <div class="af">
+          <div class="af-ico">🔔</div>
+          <div>
+            <div class="af-title">每日登入異常提醒</div>
+            <div class="af-desc">用戶開啟系統時主動推播異常偵測結果，例如需量超標、設備異常行為</div>
+          </div>
+        </div>
+        <div class="af">
+          <div class="af-ico">📨</div>
+          <div>
+            <div class="af-title">主動發送用電概況報告</div>
+            <div class="af-desc">自動彙整今日 / 本週用電摘要，定期推送給用戶，不錯過任何能耗異動</div>
+          </div>
+        </div>
+        <div class="af">
+          <div class="af-ico">🌿</div>
+          <div>
+            <div class="af-title">AI 節能建議</div>
+            <div class="af-desc">基於歷史數據與用電行為，主動提出具體可操作的節能改善建議</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SLIDE 6: Closing ══ -->
+<div class="slide" id="s6">
+  <div class="dotgrid"></div>
+  <div class="g1"></div><div class="g2"></div>
+  <div class="close-inner">
+    <img src="Logo%20動態.gif" alt="ENERLYZER" class="close-logo">
+    <h2>2026 下半年<br><span class="c">持續進化</span></h2>
+    <p class="close-sub">
+      三大功能，讓 ENERLYZER 從監測工具<br>
+      進化為企業的智慧能源顧問
+    </p>
+    <div class="close-chips">
+      <div class="cc">
+        <span class="cc-ico">⚖️</span>
+        <div><span class="cc-lbl">進行中</span><span class="cc-val">能源基線模組</span></div>
+      </div>
+      <div class="cc">
+        <span class="cc-ico">🧾</span>
+        <div><span class="cc-lbl">8月上線</span><span class="cc-val">電費單智慧分析</span></div>
+      </div>
+      <div class="cc">
+        <span class="cc-ico">🤖</span>
+        <div><span class="cc-lbl">年底上線</span><span class="cc-val">AI 能管員</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- .deck -->
+
+<div class="nav">
+  <button class="nav-btn" id="prevBtn">←</button>
+  <div class="dots" id="dots"></div>
+  <span class="slide-counter" id="counter">1 / 6</span>
+  <button class="nav-btn" id="nextBtn">→</button>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const dotsEl = document.getElementById('dots');
+const counter = document.getElementById('counter');
+let current = 0, animating = false;
+
+slides.forEach((_, i) => {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(d);
+});
+
+function goTo(n) {
+  if (animating || n === current) return;
+  animating = true;
+  const prev = current;
+  current = Math.max(0, Math.min(slides.length - 1, n));
+  slides[prev].classList.add('exit');
+  setTimeout(() => slides[prev].classList.remove('active','exit'), 480);
+  slides[current].classList.add('active');
+  dotsEl.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('active', i === current));
+  counter.textContent = `${current + 1} / ${slides.length}`;
+  setTimeout(() => { animating = false; }, 500);
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(current + 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goTo(current - 1);
+});
+document.querySelector('.deck').addEventListener('click', e => {
+  if (!e.target.closest('.nav') && !e.target.closest('.nav-btn')) goTo(current + 1);
+});
+</script>
+</body>
+</html>
